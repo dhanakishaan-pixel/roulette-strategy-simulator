@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roulette Strategy Simulator</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
+        #wheel { width: 300px; height: 300px; border: 16px solid #5a5a5a; border-radius: 50%; position: relative; }
+        #spin-btn { margin: 20px; }
+        #statistics, #chatbot, #spin-history { margin-top: 20px; border: 1px solid #ccc; padding: 10px; width: 300px; }
+    </style>
+</head>
+<body>
+    <h1>Roulette Strategy Simulator</h1>
+    <div id="wheel">
+        <!-- Wheel Visualization Placeholder -->
+    </div>
+    <button id="spin-btn">Spin the Wheel!</button>
+
+    <div id="statistics">
+        <h2>Statistics</h2>
+        <p>Total Spins: <span id="total-spins">0</span></p>
+        <p>Wins: <span id="wins">0</span></p>
+        <p>Losses: <span id="losses">0</span></p>
+    </div>
+
+    <div id="chatbot">
+        <h2>AI Chatbot</h2>
+        <textarea id="chat-input" placeholder="Ask me anything..." rows="3" style="width: 100%;"></textarea>
+        <button id="chat-submit">Send</button>
+    </div>
+
+    <div id="spin-history">
+        <h2>Spin History</h2>
+        <table style="width: 100%;"><thead><tr><th>Spin Number</th><th>Result</th></tr></thead><tbody id="spin-results"></tbody></table>
+    </div>
+
+    <script>
+        // JavaScript logic for spin simulation, statistics update, and chatbot interaction goes here
+        let totalSpins = 0, wins = 0, losses = 0;
+        const spinResultsTable = document.getElementById('spin-results');
+
+        document.getElementById('spin-btn').addEventListener('click', function() {
+            totalSpins++;
+            document.getElementById('total-spins').innerText = totalSpins;
+            // Simulate spin
+            const result = Math.floor(Math.random() * 37); // Random result between 0-36
+            const resultType = result === 0 ? 'Lose' : 'Win'; // Dummy win/lose logic
+            if (resultType === 'Win') wins++; else losses++;
+            document.getElementById('wins').innerText = wins;
+            document.getElementById('losses').innerText = losses;
+            // Add to spin history
+            const row = spinResultsTable.insertRow();
+            row.insertCell(0).innerText = totalSpins;
+            row.insertCell(1).innerText = result;
+        });
+    </script>
+</body>
+</html>
